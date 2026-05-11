@@ -2,10 +2,8 @@ from tkinter import *
 from tkinter import messagebox
 import pyperclip
 import json
-
 TEXT = None
 EMAIL = ""
-
 # Password Generator
 def generated_password():
     import random
