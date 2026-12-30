@@ -46,7 +46,7 @@ def test_save_lock_unlock_copy(app):
 
     app.table.selection_set(app.table.get_children()[0])
     app.update()
-    assert app.password.get() == password and app.password.cget("show") == "•"
+    assert app.password.get() == password and app.password.cget("show") == "*"
     app.copy()
     assert app.clipboard_get() == password
     app.lock()

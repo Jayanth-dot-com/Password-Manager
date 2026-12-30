@@ -90,8 +90,8 @@ class App(tk.Tk):
     def show_lock_screen(self):
         self._new_screen()
         is_new = not self.vault_path.exists()
-        self.master_entry = self._field("Master password:", 1, show="•")
-        self.confirm_entry = self._field("Type it again:", 2, show="•") if is_new else None
+        self.master_entry = self._field("Master password:", 1, show="*")
+        self.confirm_entry = self._field("Type it again:", 2, show="*") if is_new else None
         ttk.Button(self.frame, text="Create vault" if is_new else "Unlock", command=self.unlock).grid(
             column=1, row=3, columnspan=2, sticky="ew", pady=6)
         self.status = ttk.Label(self.frame, wraplength=360)
@@ -128,7 +128,7 @@ class App(tk.Tk):
         self._new_screen()
         self.website = self._field("Website:", 1)
         self.username = self._field("Email/Username:", 2)
-        self.password = self._field("Password:", 3, show="•")
+        self.password = self._field("Password:", 3, show="*")
         ttk.Button(self.frame, text="Generate", command=self.generate).grid(column=3, row=3, padx=(6, 0))
         self.reveal = tk.BooleanVar(value=False)
         ttk.Checkbutton(self.frame, text="Show", variable=self.reveal, command=self._apply_reveal).grid(
@@ -168,7 +168,7 @@ class App(tk.Tk):
             field.insert(0, value)
 
     def _apply_reveal(self):
-        self.password.config(show="" if self.reveal.get() else "•")
+        self.password.config(show="" if self.reveal.get() else "*")
 
     def select(self, _event=None):
         if chosen := self.table.selection():
@@ -241,7 +241,7 @@ class App(tk.Tk):
     def change_master(self):
         answers = []
         for prompt in ("Current master password:", "New master password:", "New master password again:"):
-            answer = simpledialog.askstring("Change master password", prompt, show="•", parent=self)
+            answer = simpledialog.askstring("Change master password", prompt, show="*", parent=self)
             if answer is None or self.vault is None:
                 return
             answers.append(answer)
