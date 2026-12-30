@@ -1,24 +1,61 @@
 # Password Manager
-A simple yet interactive tool for securely storing and managing your passwords and login information.
-# Features
-1. User-Friendly Interface – Easy to navigate UI for quick access to your credentials.
-2. Built-in Password Generator – Instantly create strong, random passwords.
-3. Copy Passwords Fast – Copy any password with a single click for convenience.
-4. Quick Search – Locate login details for any stored website instantly.
-5. Custom Email Support – Easily set your preferred email address inside the main file.
-# Installation
-1. Clone this Repository link by clicking "<>CODE^" button in my repository and copying the HTTP link
-2. And then Open the Main File using your preferred text editor (e.g, VS Code, PyCharm)
-# Usage
-1. Configure the "EMAIL" variable in the main file with your email address.
-2. Run the program following the detailed usage instructions in the code comments.
-3. Add, search, and copy passwords directly through the interface.
-# Configuration
-1. Change settings such as the stored email address in the "EMAIL" variable.
-2. For advanced configuration or feature requests, see the issues tab.
-# Notes
-1. Your login data is stored securely and managed locally.
-2. Never upload files with personal passwords to GitHub or any cloud services. Always use sample data when sharing.
-3. Do not commit real credentials to public repositories.
-# License
-MIT License
+
+A desktop password manager in Python and Tkinter. Passwords are kept in one encrypted file, unlocked with a master password.
+
+The first version of this project stored every password in plain text. [SECURITY_REVIEW.md](SECURITY_REVIEW.md) explains what was wrong, how it could be abused, and how each problem was fixed.
+
+![Main window](images/screenshot.png)
+
+## Features
+
+- Encrypted vault: AES-256-GCM, with the key derived from your master password by Argon2id
+- Detects a vault file that has been changed
+- Password generator based on the operating system's secure randomness
+- Search, and more than one account per website
+- Locks itself after 5 minutes without activity
+- Clears a copied password from the clipboard after 20 seconds
+- Imports the old plain-text `data.json`, then offers to delete it
+
+## Run it
+
+Needs Python 3.10 or newer with Tk (`sudo apt install python3-tk` on Debian/Ubuntu, `sudo pacman -S tk` on Arch).
+
+```
+git clone https://github.com/Jayanth-dot-com/Password-Manager.git
+cd Password-Manager
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+python main.py
+```
+
+The vault is saved outside this folder so it can't be committed by accident:
+
+- Linux and macOS: `~/.local/share/password-manager/vault.json`
+- Windows: `%APPDATA%\password-manager\vault.json`
+
+Set `PASSWORD_VAULT` to use another file. **A forgotten master password can't be recovered.**
+
+## Tests
+
+```
+pip install pytest
+python -m pytest
+```
+
+## Code
+
+| File | Job |
+|---|---|
+| `vault.py` | Encryption, file format, saving |
+| `generator.py` | Password generator |
+| `main.py` | The window |
+| `tests/` | Vault tests, and tests that drive the real window |
+
+## Limits
+
+This is a learning project and has not been independently audited. For passwords that matter, use an established manager such as Bitwarden or KeePassXC. It can't protect you from malware on an unlocked computer, and a clipboard-history tool may keep its own copy of what you copy.
+
+## License
+
+MIT
